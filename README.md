@@ -23,9 +23,9 @@ npm run build
 
 ## Milestone 1: Integrasi API
 
-- `src/pages/AllProducts.jsx` memanggil `ItemSection` dan mengisi card (title, gambar, harga) dari respon API `fakestoreapi.com`.
-- `src/pages/ProductDetailPage.jsx` menampilkan halaman detail produk dengan data lengkap dari API.
-- `src/services/productApi.js` berisi `getProductsByPage(page, limit, total)`. Fungsi ini membuat daftar id untuk satu halaman dengan `for()` loop (dari `(page - 1) * limit + 1` sampai `n` data per pagination, dibatasi `total`), lalu memanggil `getProductById` untuk tiap id secara paralel dengan `Promise.all`.
+- **Menampilkan daftar products dari API**: dikerjakan di `src/pages/AllProducts.jsx` (route `/all-product`). Halaman ini memanggil `getProductsByPage` dari `src/services/productApi.js`, lalu mengirim hasilnya ke `ItemSection` untuk menampilkan card (title, gambar, harga).
+- **Melihat detail tiap product**: dikerjakan di `src/pages/ProductDetailPage.jsx` (route `/all-product/:id`). Halaman ini memanggil `getProductById` dengan id dari URL dan menampilkan data lengkap dari API.
+- **Implementasi pagination**: dikerjakan di `src/pages/AllProducts.jsx` (state `currentPage` dan `itemsPerPage`, tombol prev/next dan nomor halaman). Logika pengambilan data per halaman ada di `getProductsByPage` pada `src/services/productApi.js`, yang memakai `for()` loop untuk membuat daftar id sebanyak `n` data per halaman (dibatasi `total`), lalu memanggil `getProductById` untuk tiap id secara paralel dengan `Promise.all`.
 
 ## Poin feedback dari Mas Fariz
 
