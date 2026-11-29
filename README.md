@@ -23,9 +23,19 @@ npm run build
 
 ## Milestone 1: Integrasi API
 
-- **Menampilkan daftar products dari API**: dikerjakan di `src/pages/AllProducts.jsx` (route `/all-product`). Halaman ini memanggil `getProductsByPage` dari `src/services/productApi.js`, lalu mengirim hasilnya ke `ItemSection` untuk menampilkan card (title, gambar, harga).
-- **Melihat detail tiap product**: dikerjakan di `src/pages/ProductDetailPage.jsx` (route `/all-product/:id`). Halaman ini memanggil `getProductById` dengan id dari URL dan menampilkan data lengkap dari API.
-- **Implementasi pagination**: dikerjakan di `src/pages/AllProducts.jsx` (state `currentPage` dan `itemsPerPage`, tombol prev/next dan nomor halaman). Logika pengambilan data per halaman ada di `getProductsByPage` pada `src/services/productApi.js`, yang memakai `for()` loop untuk membuat daftar id sebanyak `n` data per halaman (dibatasi `total`), lalu memanggil `getProductById` untuk tiap id secara paralel dengan `Promise.all`.
+1. Menampilkan daftar products dari API
+   - Dikerjakan di `src/pages/AllProducts.jsx` (route `/all-product`).
+   - Halaman memanggil `getProductsByPage` dari `src/services/productApi.js`.
+   - Hasilnya dikirim ke `ItemSection` untuk menampilkan card (title, gambar, harga).
+2. Melihat detail tiap product
+   - Dikerjakan di `src/pages/ProductDetailPage.jsx` (route `/all-product/:id`).
+   - Halaman memanggil `getProductById` dengan id dari URL.
+   - Menampilkan data lengkap product dari API.
+3. Implementasi pagination
+   - Dikerjakan di `src/pages/AllProducts.jsx` (state `currentPage` dan `itemsPerPage`, tombol prev/next, dan nomor halaman).
+   - Logika pengambilan data per halaman ada di `getProductsByPage` (`src/services/productApi.js`).
+   - `for()` loop membuat daftar id sebanyak `n` data per halaman, dibatasi `total`.
+   - `getProductById` dipanggil untuk tiap id secara paralel dengan `Promise.all`.
 
 ## Poin feedback dari Mas Fariz
 
