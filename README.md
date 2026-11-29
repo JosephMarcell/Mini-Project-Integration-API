@@ -24,6 +24,36 @@ npm run build
 - `src/data/marketplace.js` berisi teks dan data statis marketplace.
 - `public/assets/` berisi gambar dan ikon.
 
+## Petunjuk Penggunaan
+
+1. Melihat daftar produk dan pagination
+   - Buka `/all-product` atau `/` pada section All Products.
+2. Melihat detail tiap produk
+   - Klik salah satu card produk di `/all-product`, atau buka langsung `http://localhost:5173/all-product/<id>` (contoh: `http://localhost:5173/all-product/1`).
+3. Register
+   - Klik tombol Register di header.
+   - Skenario berhasil:
+     - Username: `user`
+     - Email: `user@email.com`
+     - Password: `1234567`
+   - Skenario gagal:
+     - Username: `user`
+     - Email: `useremail.com`
+     - Password: `123`
+4. Login
+   - Klik tombol Login di header.
+   - Skenario berhasil (akun bawaan dari API):
+     - Username: `johnd`
+     - Password: `m38rmF$`
+   - Skenario gagal:
+     - Username: `haha`
+     - Password: `123`
+5. Users
+   - List user: login terlebih dahulu, lalu buka `/users`.
+   - Single user: klik salah satu card user di `/users`, atau buka `/users/1`.
+6. Protected Routes
+   - Halaman `/users` (dan `/users/:id`) tidak bisa dibuka sebelum login dan akan otomatis diarahkan ke `/login`.
+
 ## Milestone
 
 <details>
