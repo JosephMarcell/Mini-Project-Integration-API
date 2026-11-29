@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import Button from '../components/Button.jsx'
 import { registerUser } from '../services/authApi.js'
 
 export function RegisterPage() {
@@ -115,13 +116,9 @@ export function RegisterPage() {
             />
           </div>
 
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full text-white rounded-full bg-brand font-medium py-2.5 px-5 text-sm hover:bg-brand-hover transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-          >
+          <Button type="submit" disabled={loading} className="w-full py-2.5">
             {loading ? 'Mendaftar...' : 'Register'}
-          </button>
+          </Button>
         </form>
       </div>
     </main>

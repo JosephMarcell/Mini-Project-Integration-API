@@ -24,10 +24,13 @@ npm run build
 - `src/data/marketplace.js` berisi teks dan data statis marketplace.
 - `public/assets/` berisi gambar dan ikon.
 
-## Milestone 1: Integrasi API
+## Milestone
+
+<details>
+<summary><strong>Milestone 1: Integrasi API</strong></summary>
 
 1. Menampilkan daftar products dari API
-   - Page nya pakai komponen `src/pages/AllProducts.jsx`. Untuk lihat komponennya saja pakai route  `/all-product`.
+   - Page nya pakai komponen `src/pages/AllProducts.jsx`. Untuk lihat komponennya saja pakai route `/all-product`.
    - Halaman memanggil fungsi `getProductsByPage` dari `src/services/productApi.js`.
    - Hasilnya dikirim sebagai props ke komponen `ItemSection` untuk menampilkan data (title, gambar, harga).
 2. Melihat detail tiap product
@@ -41,7 +44,10 @@ npm run build
    - `getProductById` dipanggil untuk tiap id secara paralel dengan `Promise.all`.
    - Alasan penggunaan for: provider API hanya menyediakan endpoint GET berdasarkan all product atau id, sehingga di pagination, data difetch 1 per 1
 
-## Milestone 2: React Authentication and Authorization
+</details>
+
+<details>
+<summary><strong>Milestone 2: React Authentication and Authorization</strong></summary>
 
 1. Register (Successful & Unsuccessful)
    - Pagenya pakai `src/pages/RegisterPage.jsx` di route `/register` (`src/App.jsx`).
@@ -65,6 +71,17 @@ npm run build
 5. Protected Routes
    - Dibuat di `src/components/ProtectedRoute.jsx` dengan membaca `isAuthenticated` dari `useAuth()`.
    - Route `/users` dan `/users/:id` di `src/App.jsx` dibungkus `<ProtectedRoute>`. Kalau belum login, user otomatis diarahkan ke `/login` memakai `<Navigate to="/login" replace />`.
+
+</details>
+
+<details>
+<summary><strong>Milestone 3: Styling UI</strong></summary>
+
+1. Menyatukan tombol ke `<Button />`
+   - `src/components/Button.jsx` sekarang bisa dipakai untuk `<Link>`, `<a>`, maupun `<button>` biasa (mendukung `variant` dan `className`).
+   - Dipakai untuk mengganti `<button>` terpisah di `ProductDetailPage.jsx` (Buy), `LoginPage.jsx` (Login), `RegisterPage.jsx` (Register), dan `Header.jsx` (Logout).
+
+</details>
 
 ## Poin feedback dari Mas Fariz
 

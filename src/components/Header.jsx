@@ -53,13 +53,9 @@ function Header({
 
           {isAuthenticated ? (
             <li>
-              <button
-                type="button"
-                onClick={handleLogout}
-                className="inline-block text-brand border border-brand rounded-full font-medium py-2 px-5 text-sm hover:bg-brand hover:text-white transition-colors"
-              >
+              <Button variant="outline" onClick={handleLogout}>
                 Logout
-              </button>
+              </Button>
             </li>
           ) : (
             <>

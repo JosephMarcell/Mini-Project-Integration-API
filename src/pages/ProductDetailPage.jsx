@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
+import Button from '../components/Button.jsx'
 import { getProductById } from '../services/productApi.js'
 
 export function ProductDetailPage() {
@@ -77,12 +78,7 @@ export function ProductDetailPage() {
 
             <p className="text-2xl font-bold text-brand mb-4">${product.price}</p>
 
-            <button
-              type="button"
-              className="inline-block text-white rounded-full bg-brand font-medium py-2.5 px-6 text-sm hover:bg-brand-hover transition-colors mb-6"
-            >
-              Buy
-            </button>
+            <Button className="py-2.5 px-6 mb-6">Buy</Button>
 
             <h2 className="text-sm font-semibold uppercase tracking-wide text-gray-500 mb-2">
               Deskripsi
