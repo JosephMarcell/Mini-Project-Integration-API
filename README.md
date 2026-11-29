@@ -39,6 +39,16 @@ npm run build
    - `getProductById` dipanggil untuk tiap id secara paralel dengan `Promise.all`.
    - Alasan penggunaan for: provider API hanya menyediakan endpoint GET berdasarkan all product atau id, sehingga di pagination, data difetch 1 per 1
 
+## Milestone 2: React Authentication and Authorization
+
+1. Register (Successful & Unsuccessful)
+   - Service: `src/services/authApi.js` berisi fungsi `registerUser({ username, email, password })` untuk memanggil endpoint `POST https://fakestoreapi.com/users`.
+   - Page: `src/pages/RegisterPage.jsx` berisi form registrasi (`username`, `email`, `password`), validasi input (field kosong, format email, dan panjang password minimal 6 karakter untuk skenario *unsuccessful*), serta state `loading`, `error`, dan `success` (skenario *successful* saat API membalas `201`).
+   - Component:
+     - `src/components/Button.jsx` diperbarui agar mendukung prop `to` (`<Link>` dari `react-router-dom`) dan `variant="outline"`.
+     - `src/components/Header.jsx` ditambahkan tombol **Register** yang mengarah ke `/register`.
+   - Route: menambahkan `<Route path="/register" element={<RegisterPage />} />` di `src/App.jsx`.
+
 ## Poin feedback dari Mas Fariz
 
 1. Jadikan gambar sebagai props

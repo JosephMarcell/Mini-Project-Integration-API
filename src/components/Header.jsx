@@ -1,10 +1,12 @@
 import { useState } from 'react'
 import Button from './Button.jsx'
 
-function Header({ 
-  logo, 
-  navLinks, 
-  loginHref }) {
+function Header({
+  logo,
+  navLinks,
+  loginHref,
+  registerTo = '/register',
+}) {
   const [isOpen, setIsOpen] = useState(false)
 
   return (
@@ -33,6 +35,11 @@ function Header({
               </a>
             </li>
           ))}
+          <li>
+            <Button to={registerTo} variant="outline">
+              Register
+            </Button>
+          </li>
           <li>
             <Button href={loginHref}>Login</Button>
           </li>
