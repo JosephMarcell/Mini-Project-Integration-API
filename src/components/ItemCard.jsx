@@ -7,6 +7,7 @@ function ItemCard({
   description,
   price,
   to,
+  className = 'w-full max-w-[280px] md:max-w-none md:w-[176px] text-center md:text-left',
 }) {
   const content = (
     <>
@@ -30,7 +31,7 @@ function ItemCard({
   )
 
   return (
-    <div className="w-full max-w-[280px] md:max-w-none md:w-[176px] text-center md:text-left">
+    <div className={className}>
       {to ? (
         <Link to={to} className="block group">
           {content}

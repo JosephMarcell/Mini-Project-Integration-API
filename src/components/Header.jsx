@@ -1,19 +1,28 @@
 import { useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
+import { useAuth } from '../context/AuthContext.jsx'
 import Button from './Button.jsx'
 
 function Header({
   logo,
   navLinks,
-  loginHref,
+  loginTo = '/login',
   registerTo = '/register',
 }) {
   const [isOpen, setIsOpen] = useState(false)
+  const { isAuthenticated, logout } = useAuth()
+  const navigate = useNavigate()
+
+  const handleLogout = () => {
+    logout()
+    navigate('/login')
+  }
 
   return (
     <header className="flex justify-between items-center mb-9 py-5 px-10 z-50 sticky top-0 bg-[#f5f5f5]">
-      <div className="logo flex items-center">
+      <Link to="/" className="logo flex items-center">
         <img src={logo} alt="Digilapak Logo" className="block" />
-      </div>
+      </Link>
 
       <button
         type="button"
@@ -35,14 +44,35 @@ function Header({
               </a>
             </li>
           ))}
+
           <li>
-            <Button to={registerTo} variant="outline">
-              Register
-            </Button>
+            <Link to="/users" className="font-medium">
+              Users
+            </Link>
           </li>
-          <li>
-            <Button href={loginHref}>Login</Button>
-          </li>
+
+          {isAuthenticated ? (
+            <li>
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="inline-block text-brand border border-brand rounded-full font-medium py-2 px-5 text-sm hover:bg-brand hover:text-white transition-colors"
+              >
+                Logout
+              </button>
+            </li>
+          ) : (
+            <>
+              <li>
+                <Button to={registerTo} variant="outline">
+                  Register
+                </Button>
+              </li>
+              <li>
+                <Button to={loginTo}>Login</Button>
+              </li>
+            </>
+          )}
         </ul>
       </nav>
     </header>

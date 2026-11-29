@@ -17,10 +17,12 @@ npm run build
 
 ## Struktur
 
-- `src/components/` berisi komponen UI (Header, Hero, ItemSection, FeaturedProduct, Footer).
-- `src/data/marketplace.js` berisi semua teks dan data produk. Ubah isi produk di sini.
+- `src/components/` berisi komponen UI (Button, Header, Hero, ItemCard, ItemSection, FeaturedProduct, ProtectedRoute, Footer).
+- `src/pages/` berisi halaman aplikasi (HomePage, AllProducts, ProductDetailPage, RegisterPage, LoginPage, UsersPage, UserDetailPage).
+- `src/services/` berisi services untuk panggil API (`productApi.js`, `authApi.js`, `userApi.js`).
+- `src/context/` berisi state global autentikasi (`AuthContext.jsx`).
+- `src/data/marketplace.js` berisi teks dan data statis marketplace.
 - `public/assets/` berisi gambar dan ikon.
-- `src/components/services` berisi services untuk panggil API.
 
 ## Milestone 1: Integrasi API
 
@@ -42,12 +44,27 @@ npm run build
 ## Milestone 2: React Authentication and Authorization
 
 1. Register (Successful & Unsuccessful)
-   - Service: `src/services/authApi.js` berisi fungsi `registerUser({ username, email, password })` untuk memanggil endpoint `POST https://fakestoreapi.com/users`.
-   - Page: `src/pages/RegisterPage.jsx` berisi form registrasi (`username`, `email`, `password`), validasi input (field kosong, format email, dan panjang password minimal 6 karakter untuk skenario *unsuccessful*), serta state `loading`, `error`, dan `success` (skenario *successful* saat API membalas `201`).
-   - Component:
-     - `src/components/Button.jsx` diperbarui agar mendukung prop `to` (`<Link>` dari `react-router-dom`) dan `variant="outline"`.
-     - `src/components/Header.jsx` ditambahkan tombol **Register** yang mengarah ke `/register`.
-   - Route: menambahkan `<Route path="/register" element={<RegisterPage />} />` di `src/App.jsx`.
+   - Pagenya pakai `src/pages/RegisterPage.jsx` di route `/register` (`src/App.jsx`).
+   - Formnya berisi input `username`, `email`, dan `password` dengan state `loading`, `error`, dan `success`.
+   - Skenario unsuccessful dicek lewat validasi input (field kosong, format email, dan password minimal 6 karakter). Kalau valid, halaman memanggil `registerUser` di `src/services/authApi.js` ke `POST https://fakestoreapi.com/users` dan menampilkan pesan berhasil saat respon `201`.
+   - Di `src/components/Button.jsx` ditambahkan prop `to` (pakai `<Link>`) dan `variant="outline"`, lalu dipakai untuk tombol Register di `src/components/Header.jsx` menuju `/register`.
+2. Login (Successful & Unsuccessful)
+   - Pagenya pakai `src/pages/LoginPage.jsx` di route `/login` (`src/App.jsx`).
+   - Halaman memanggil `loginUser` di `src/services/authApi.js` ke `POST https://fakestoreapi.com/auth/login`.
+   - Kalau input kosong atau server membalas `401`, pesan error tampil di form (unsuccessful). Kalau cocok (misalnya `johnd` / `m38rmF$`), token dari respon disimpan dan halaman diarahkan ke `/`.
+   - Status login dan `token` disimpan di `src/context/AuthContext.jsx` (`AuthProvider` & `useAuth`, dipasang di `src/main.jsx`) sekaligus ke `localStorage`, dengan fungsi `login()` dan `logout()`.
+   - Di `src/components/Header.jsx`, tombol Login mengarah ke `/login` dan berganti jadi tombol Logout saat user sudah login.
+3. List Users (Protected With Token)
+   - Pagenya pakai `src/pages/UsersPage.jsx` di route `/users` (`src/App.jsx`), dengan link Users di `src/components/Header.jsx`.
+   - Halaman mengambil `token` dari `useAuth()` lalu memanggil `getUsers(token)` di `src/services/userApi.js` ke `GET https://fakestoreapi.com/users` dengan header `Authorization: Bearer ${token}`.
+   - Tiap user dirender memakai komponen reusable `src/components/ItemCard.jsx` (ditambah prop opsional `className`) yang menampilkan nama user dan mengarah ke `/users/:id`.
+4. Single User (Protected With Token)
+   - Pagenya pakai `src/pages/UserDetailPage.jsx` di route `/users/:id` (`src/App.jsx`).
+   - Halaman membaca `id` dari URL lewat `useParams()` dan memanggil `getUserById(id, token)` di `src/services/userApi.js` ke `GET https://fakestoreapi.com/users/${id}` dengan header `Authorization: Bearer ${token}`.
+   - Menampilkan detail user (ID, Nama, Email, Username, Password, Phone, City, Street, Number, Zipcode) dan link kembali ke `/users`.
+5. Protected Routes
+   - Dibuat di `src/components/ProtectedRoute.jsx` dengan membaca `isAuthenticated` dari `useAuth()`.
+   - Route `/users` dan `/users/:id` di `src/App.jsx` dibungkus `<ProtectedRoute>`. Kalau belum login, user otomatis diarahkan ke `/login` memakai `<Navigate to="/login" replace />`.
 
 ## Poin feedback dari Mas Fariz
 
