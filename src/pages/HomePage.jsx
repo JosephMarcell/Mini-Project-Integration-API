@@ -9,18 +9,12 @@ import {
 } from '../data/marketplace.js'
 
 import { getProducts } from '../services/productApi.js'
+import { AllProducts } from './AllProducts.jsx'
 
 function HomePage() {
   const [products, setProducts] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
-
-  useEffect(() => {
-    getProducts(5)
-      .then((data) => setProducts(data))
-      .catch((err) => setError(err.message))
-      .finally(() => setLoading(false))
-  }, [])
 
   return (
     <main className="max-w-[960px] mx-auto px-8 md:px-0">
@@ -30,20 +24,13 @@ function HomePage() {
         image="/assets/hero-img.jpg"
       />
 
-      <ItemSection id="categories" title="Categories" items={categories} className="mb-12" />
+      <AllProducts/>
 
       <FeaturedProduct id="featured-product" {...featuredProduct} />
 
       <ItemSection title="Trending" items={trending} className="mb-12" />
 
-      <ItemSection
-        id="all-products"
-        title="All Products"
-        items={products}
-        loading={loading}
-        error={error}
-        className="mb-12"
-      />
+
     </main>
   )
 }

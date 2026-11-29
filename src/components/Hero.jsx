@@ -1,11 +1,11 @@
-function Hero({ 
-  title, 
+function Hero({
+  title,
   description,
   image }) {
   return (
     <div
-      className="h-[512px] flex justify-center items-center bg-cover bg-center bg-no-repeat px-[13px] md:px-0"
-      style={{ backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+      className="h-[512px] mb-12 flex justify-center items-center bg-cover bg-center bg-no-repeat px-[13px] md:px-0"
+      style={{ backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
       url('${image}')` }}
     >
       <div className="text-center text-[#f5f5f5]">
